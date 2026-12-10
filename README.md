@@ -84,12 +84,18 @@ Every call returns a `blitzar::Status`, and none of them throw.
 
 ### Using Python
 
-You need Python ≥ 3.10 and NumPy. Install the package from a checkout; this
-builds the shared library through scikit-build-core:
+You need Python ≥ 3.10 and NumPy. Prebuilt wheels are published on
+[PyPI](https://pypi.org/project/blitzar/) for Linux (x86_64, aarch64),
+Windows (AMD64), and macOS (Intel, Apple silicon):
 
 ```sh
-pip install .
+pip install blitzar
 ```
+
+The Linux and Windows wheels use OpenMP; the macOS wheels run serially,
+because Apple Clang ships no OpenMP runtime. To build from a checkout instead,
+run `pip install .`, which compiles the shared library through
+scikit-build-core.
 
 ```python
 import numpy as np
