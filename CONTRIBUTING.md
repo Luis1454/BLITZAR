@@ -156,3 +156,20 @@ A useful bug report includes:
 - a minimal configuration file or program that reproduces the problem
 - the expected and actual output, including the `--format json` output from
   the CLI when it is relevant
+
+## 9. Releases (maintainer)
+
+The product version lives in `plan/manifest.json` (`product_version`). CMake,
+the C ABI, and the Python package all read it from there, so changing it is a
+plan change.
+
+1. Make sure the CI on `main` is green and `CITATION.cff` is up to date.
+2. Publish a GitHub release whose tag is `v` followed by the product version,
+   for example `v1.0.0`.
+3. Zenodo archives the release and mints its DOI.
+4. The `Python wheels` workflow builds the wheels and the sdist from the tag,
+   tests them, and publishes them to PyPI through Trusted Publishing. No token
+   is stored in the repository.
+
+To publish an existing tag again, for example after a failed upload, run the
+`Python wheels` workflow manually with that tag and `publish` checked.
