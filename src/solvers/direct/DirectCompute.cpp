@@ -1,4 +1,5 @@
 #include "core/CoreArithmetic.hpp"
+#include "core/CoreExecution.hpp"
 #include "solvers/direct/DirectSolver.hpp"
 
 #include <atomic>
@@ -20,8 +21,10 @@ blitzar_status DirectSolver::ComputeStaged(
 {
     std::atomic<blitzar_status> status{BLITZAR_STATUS_OK};
 
+    [[maybe_unused]] const bool parallel = blitzar_core::ParallelizeTargets(request.targets.count);
+
 #if defined(_OPENMP)
-#pragma omp parallel for schedule(static)
+#pragma omp parallel for schedule(static) if (parallel)
 #endif
 
     for (std::int64_t target_index = 0;
@@ -52,8 +55,10 @@ blitzar_status DirectSolver::Commit(
         return BLITZAR_STATUS_INVALID_ARGUMENT;
     }
 
+    [[maybe_unused]] const bool parallel = blitzar_core::ParallelizeElements(request.forces.count);
+
 #if defined(_OPENMP)
-#pragma omp parallel for schedule(static)
+#pragma omp parallel for schedule(static) if (parallel)
 #endif
 
     for (std::int64_t target_index = 0;

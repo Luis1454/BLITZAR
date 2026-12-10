@@ -2,6 +2,7 @@
 #define BLITZAR_INTEGRATION_KDK_KDK_ADVANCE_HPP
 
 #include "core/CoreArithmetic.hpp"
+#include "core/CoreExecution.hpp"
 #include "integration/kdk/KdkLeapfrog.hpp"
 
 namespace blitzar_integration_kdk {
@@ -61,8 +62,11 @@ void KickAndDrift(AdvanceState<ForceProvider>& state, blitzar_core::ForceView fo
 {
     blitzar_core::MutableParticleView mutable_state = state.particles.MutableView();
 
+    [[maybe_unused]] const bool parallel =
+        blitzar_core::ParallelizeElements(state.particles.Count());
+
 #if defined(_OPENMP)
-#pragma omp parallel for schedule(static)
+#pragma omp parallel for schedule(static) if (parallel)
 #endif
 
     for (std::int64_t raw_index = 0; raw_index < static_cast<std::int64_t>(state.particles.Count());
@@ -128,8 +132,11 @@ void Kick(AdvanceState<ForceProvider>& state, blitzar_core::ForceView force,
 {
     blitzar_core::MutableParticleView mutable_state = state.particles.MutableView();
 
+    [[maybe_unused]] const bool parallel =
+        blitzar_core::ParallelizeElements(state.particles.Count());
+
 #if defined(_OPENMP)
-#pragma omp parallel for schedule(static)
+#pragma omp parallel for schedule(static) if (parallel)
 #endif
 
     for (std::int64_t raw_index = 0; raw_index < static_cast<std::int64_t>(state.particles.Count());

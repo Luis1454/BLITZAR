@@ -12,6 +12,7 @@
 
 #include <blitzar/cpp/blitzar.hpp>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <filesystem>
 #include <string_view>
@@ -77,6 +78,22 @@ void RemoveTree(const std::filesystem::path& path)
     const double subtrahend = rounded;
 
     return left * right - subtrahend;
+}
+
+int CheckParallelThresholds()
+{
+    constexpr std::size_t element_threshold = blitzar_core::ParallelElementThreshold;
+    constexpr std::size_t target_threshold = blitzar_core::ParallelTargetThreshold;
+
+    BLITZAR_CHECK(!blitzar_core::ParallelizeElements(0));
+    BLITZAR_CHECK(!blitzar_core::ParallelizeElements(element_threshold - 1));
+    BLITZAR_CHECK(blitzar_core::ParallelizeElements(element_threshold));
+    BLITZAR_CHECK(!blitzar_core::ParallelizeTargets(2));
+    BLITZAR_CHECK(!blitzar_core::ParallelizeTargets(target_threshold - 1));
+    BLITZAR_CHECK(blitzar_core::ParallelizeTargets(target_threshold));
+    BLITZAR_CHECK(target_threshold < element_threshold);
+
+    return 0;
 }
 
 int CheckExecutionSettings()
@@ -226,6 +243,7 @@ int main()
         std::filesystem::temp_directory_path() / "blitzar-reproducibility-685";
 
     BLITZAR_CHECK(CheckExecutionSettings() == 0);
+    BLITZAR_CHECK(CheckParallelThresholds() == 0);
     BLITZAR_CHECK(CheckConfiguration() == 0);
     BLITZAR_CHECK(CheckManifest(root) == 0);
     BLITZAR_CHECK(CheckSnapshotBoundary() == 0);
