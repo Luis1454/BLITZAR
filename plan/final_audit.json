@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "1.0.72",
+  "plan_version": "1.0.73",
   "runner": "tools/audit/audit_final.py",
   "artifact_files": [
     "audit.json",
@@ -75,6 +75,12 @@
       "owner": "repository-governance",
       "category": "project-overview",
       "review_gate": "CHK-P0-006"
+    },
+    {
+      "path": "pyproject.toml",
+      "owner": "build-maintainers",
+      "category": "python-packaging",
+      "review_gate": "python-bindings"
     }
   ],
   "ownership_areas": [
@@ -251,6 +257,12 @@
       "owner": "quality-maintainers",
       "category": "quality-tooling",
       "review_gate": "CHK-P0-001"
+    },
+    {
+      "prefix": "python/",
+      "owner": "sdk-maintainers",
+      "category": "python-bindings",
+      "review_gate": "python-bindings"
     }
   ],
   "required_lanes": [
@@ -349,6 +361,12 @@
       "workflow_job": "windows-accelerators",
       "scope": "Windows AMD HIP SDK compile and optional device run",
       "claim": "capability-gated"
+    },
+    {
+      "id": "python-bindings",
+      "workflow_job": "python-bindings",
+      "scope": "Python bindings over the shared C ABI: unit, numerical-reference and wheel-layout tests",
+      "claim": "required"
     }
   ],
   "milestone_issues": [

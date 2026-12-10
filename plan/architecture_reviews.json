@@ -788,6 +788,15 @@
       "issue": 723,
       "status": "accepted",
       "decision": "Each oracle builds its own bounded lattice, index, and density request so the uniform, Shepard, analytic, and fail-safe acceptances are independently checkable; the shared NeighborParameters decouples geometry from the index capacity so domain size and neighbor limits are exercised explicitly."
+    },
+    {
+      "path": "python/blitzar/simulation.py",
+      "signals": [
+        "parameter_count"
+      ],
+      "issue": 764,
+      "status": "accepted",
+      "decision": "Simulation.__init__ takes the particle arrays plus keyword-only physics and run options (timestep, solver, gravitational_constant, softening, units, barnes_hut, seed), which is the idiomatic shape for a scientific Python API. Each option maps one-to-one onto a single C ABI setter applied in a fixed order, so the signature mirrors the ABI instead of hiding it behind a configuration object."
     }
   ]
 }

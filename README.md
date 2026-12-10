@@ -9,6 +9,7 @@ layers:
 - a small, opaque, stable **C ABI**: [`include/blitzar/c/blitzar.h`](include/blitzar/c/blitzar.h)
 - a **C++20 RAII wrapper**: [`include/blitzar/cpp/blitzar.hpp`](include/blitzar/cpp/blitzar.hpp)
 - a standalone **CLI** (`blitzar_cli`) built on the same public SDK
+- **Python bindings** (`import blitzar`) for NumPy, over the same C ABI
 
 The design focuses on reproducibility and on being easy to embed. Strict mode
 gives byte-identical restarts for a recorded compiler, precision, and plan
@@ -79,6 +80,47 @@ simulation.get_state({x, y, z, vx, vy, vz, mass});       // std::span<double>
 
 Every call returns a `blitzar::Status`, and none of them throw.
 
+### Using Python
+
+You need Python ≥ 3.10 and NumPy. Install the package from a checkout; this
+builds the shared library through scikit-build-core:
+
+```sh
+pip install .
+```
+
+```python
+import numpy as np
+import blitzar
+
+positions = np.array([[-0.5, 0.0, 0.0], [0.5, 0.0, 0.0]])      # (N, 3)
+velocities = np.array([[0.0, -0.5, 0.0], [0.0, 0.5, 0.0]])     # (N, 3)
+masses = np.array([0.5, 0.5])                                  # (N,)
+
+with blitzar.Simulation(positions, velocities, masses,
+                        timestep=2 * np.pi / 1000, solver="direct") as sim:
+    sim.step(1000)              # one orbital period
+    state = sim.state()         # copies: state.positions, .velocities, .masses
+
+print(state.positions)          # back near the starting points
+print(blitzar.capabilities())   # solvers and backends compiled into this build
+```
+
+Other options are `solver="barnes_hut"` (with `barnes_hut=blitzar.BarnesHut(opening_angle=0.3)`),
+`"fmm"`, `"pm"`, `"treepm"` or `"kifmm"`, and the keywords `gravitational_constant`,
+`softening`, `units=blitzar.Units(...)` and `seed`. A rejected call raises
+`blitzar.BlitzarError`, whose `.status` gives the reason, for example
+`Status.SINGULARITY`.
+
+Against an existing build, skip `pip`. Point the bindings at the shared library:
+
+```sh
+cmake -S . -B ../.blitzar-build-shared -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DBLITZAR_BUILD_SHARED=ON -DBLITZAR_BUILD_TESTS=OFF -DBLITZAR_BUILD_CLI=OFF
+cmake --build ../.blitzar-build-shared --parallel
+export BLITZAR_LIBRARY=$PWD/../.blitzar-build-shared/libblitzar.so PYTHONPATH=$PWD/python
+```
+
 ### Using the CLI
 
 ```sh
@@ -124,7 +166,11 @@ checks the installed-package flow.
 ctest --test-dir ../.blitzar-build --output-on-failure
 ctest --test-dir ../.blitzar-build -R '^TST-P1-002$' --output-on-failure   # one test id
 python -m tools.gates.quality_gate --root . --group static                  # static policy gates
+python -m unittest discover -s python/tests -p '*_test.py'                  # Python bindings
 ```
+
+The Python tests need `BLITZAR_LIBRARY` and `PYTHONPATH` set as shown above.
+Without them, they skip the cases that need the library.
 
 ## Repository layout
 
@@ -132,6 +178,7 @@ python -m tools.gates.quality_gate --root . --group static                  # st
 include/blitzar/   public C ABI and C++ wrapper (the only public headers)
 src/               library implementation
 apps/blitzar/      the CLI
+python/            Python bindings (ctypes over the C ABI) and their tests
 examples/          SDK consumption examples
 tests/             C/C++ tests, one TST-* id per behavior
 tools/             Python gates, formatters, evidence runners
