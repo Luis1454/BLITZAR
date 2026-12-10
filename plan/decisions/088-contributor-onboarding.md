@@ -37,6 +37,10 @@ first contribution without changing any simulation contract.
   BLITZAR name beyond describing the origin of the work. `CITATION.cff`
   provides the citation metadata. `LICENSE`, `NOTICE`, and `CITATION.cff` are
   registered in the `documentation` profile.
+- The five new root files (`README.md`, `CONTRIBUTING.md`, `LICENSE`,
+  `NOTICE`, `CITATION.cff`) are listed in `plan/final_audit.json` under
+  `root_files`. They are owned by `repository-governance`, and `CHK-P0-006`,
+  which checks their documentation-profile coverage, is their review gate.
 
 ## Rationale for the license
 

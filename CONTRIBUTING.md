@@ -72,6 +72,12 @@ ctest --test-dir ../.blitzar-build --output-on-failure
 `format_blocks` enforces blank-line statement grouping, and `--write` fixes it
 for you. Run clang-format again afterwards, because the two tools interact.
 
+**Stage new files (`git add`) before running the static gate.** The final
+audit only sees tracked files. A new file that is not staged can pass locally
+and then fail in CI. This happens, for example, when the new file has no owner
+in `plan/final_audit.json`. Every new root-level file needs a `root_files`
+entry there.
+
 ## 4. Adding a test
 
 Every C/C++ test has an id such as `TST-P10-002`. The id has to appear in four
