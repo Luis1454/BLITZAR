@@ -52,7 +52,7 @@ The example integrates one period of a circular two-body orbit. It prints
 the separation and the relative energy error:
 
 ```text
-BLITZAR 1.0.0 - two-body circular orbit
+BLITZAR 1.0.1 - two-body circular orbit
   step    separation     energy error
    100      1.000002         3.72e-11
    ...
@@ -219,7 +219,7 @@ for 1.0.0.
   author  = {Fernandes, Luis},
   title   = {{BLITZAR}: a deterministic particle-simulation library},
   url     = {https://github.com/Luis1454/BLITZAR},
-  version = {1.0.0},
+  version = {1.0.1},
   year    = {2026},
   doi     = {10.5281/zenodo.25065510},
   license = {Apache-2.0}

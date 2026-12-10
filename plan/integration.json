@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "1.0.73",
+  "plan_version": "1.0.74",
   "decision_id": "INT-001",
   "status": "frozen",
   "production_integrator": "fixed-kdk-v1",
