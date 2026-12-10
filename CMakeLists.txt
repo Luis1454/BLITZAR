@@ -78,6 +78,20 @@ function(blitzar_enable_warnings target)
     endif()
 endfunction()
 
+# Strict execution mode (plan/reproducibility.json) disables FMA. GCC defaults to
+# -ffp-contract=fast in GNU mode and Clang to -ffp-contract=on, so any target with
+# FMA in its baseline ISA (for example the x86-64-v3 default of Ubuntu's amd64v3
+# toolchains, or AArch64) would otherwise fuse a * b + c. MSVC /fp:precise does not
+# contract. The flag stays out of the install interface.
+function(blitzar_enable_strict_floating_point target)
+    if(NOT MSVC)
+        target_compile_options(${target} PUBLIC
+            "$<BUILD_INTERFACE:$<$<COMPILE_LANG_AND_ID:C,GNU,Clang,AppleClang,IntelLLVM>:-ffp-contract=off>>"
+            "$<BUILD_INTERFACE:$<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang,IntelLLVM>:-ffp-contract=off>>"
+        )
+    endif()
+endfunction()
+
 include(cmake/library.cmake)
 if(SKBUILD)
     include(cmake/python.cmake)

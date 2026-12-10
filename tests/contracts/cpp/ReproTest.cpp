@@ -65,6 +65,20 @@ void RemoveTree(const std::filesystem::path& path)
     std::filesystem::remove_all(path, error);
 }
 
+// Strict mode forbids FMA, so the build must not contract a * b - c. With
+// a = 1 + 2^-27 the rounded product is 1 + 2^-26, while a fused operation keeps
+// the 2^-54 term. Volatile inputs keep the expression out of constant folding.
+[[nodiscard]] double ContractionResidual() noexcept
+{
+    volatile double factor = 1.0 + 0x1p-27;
+    volatile double rounded = 1.0 + 0x1p-26;
+    const double left = factor;
+    const double right = factor;
+    const double subtrahend = rounded;
+
+    return left * right - subtrahend;
+}
+
 int CheckExecutionSettings()
 {
     const blitzar_core::ExecutionSettings strict = blitzar_core::ExecutionSettings::Strict();
@@ -74,6 +88,7 @@ int CheckExecutionSettings()
     BLITZAR_CHECK(strict.IsBitwiseReproducible());
     BLITZAR_CHECK(strict.cpu.fma == blitzar_core::FmaPolicy::Disabled);
     BLITZAR_CHECK(strict.cpu.reduction == blitzar_core::ReductionPolicy::Ordered);
+    BLITZAR_CHECK(ContractionResidual() == 0.0);
     BLITZAR_CHECK(fast.IsValid());
     BLITZAR_CHECK(!fast.IsBitwiseReproducible());
     BLITZAR_CHECK(fast.hip.fma == blitzar_core::FmaPolicy::Hardware);

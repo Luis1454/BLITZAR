@@ -181,6 +181,14 @@ if(BLITZAR_MPI_ENABLED)
         TST-P8-001 TST-P8-002 TST-P8-003
         PROPERTIES TIMEOUT 120
     )
+    # Four ranks may exceed the physical core count of small hosts. Open MPI 4
+    # reads the ORTE variable; Open MPI 5 maps through PRRTE. MPICH ignores both.
+    set_tests_properties(
+        TST-P7-001 TST-P7-002 TST-P7-003 TST-P7-004 TST-P7-005
+        TST-P8-001 TST-P8-002 TST-P8-003
+        PROPERTIES ENVIRONMENT
+            "OMPI_MCA_rmaps_base_oversubscribe=1;PRTE_MCA_rmaps_default_mapping_policy=:oversubscribe"
+    )
 endif()
 
 if(BLITZAR_BUILD_EXAMPLES)

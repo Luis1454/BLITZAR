@@ -184,6 +184,7 @@ target_include_directories(blitzar
 )
 
 blitzar_enable_warnings(blitzar)
+blitzar_enable_strict_floating_point(blitzar)
 blitzar_enable_hip(blitzar)
 blitzar_enable_mpi(blitzar)
 blitzar_enable_hdf5(blitzar)
