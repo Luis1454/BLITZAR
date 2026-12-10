@@ -35,4 +35,11 @@ if(BLITZAR_BUILD_EXAMPLES)
     target_link_libraries(blitzar_cpp_example PRIVATE blitzar)
     target_compile_features(blitzar_cpp_example PRIVATE cxx_std_20)
     blitzar_enable_warnings(blitzar_cpp_example)
+
+    add_executable(blitzar_orbit_example
+        examples/cpp/CppOrbitExample.cpp
+    )
+    target_link_libraries(blitzar_orbit_example PRIVATE blitzar)
+    target_compile_features(blitzar_orbit_example PRIVATE cxx_std_20)
+    blitzar_enable_warnings(blitzar_orbit_example)
 endif()

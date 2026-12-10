@@ -362,6 +362,10 @@
     {
       "path": "plan/decisions/087-sph-density-summation.md",
       "lifecycle": "active"
+    },
+    {
+      "path": "plan/decisions/088-contributor-onboarding.md",
+      "lifecycle": "active"
     }
   ]
 }

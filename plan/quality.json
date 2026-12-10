@@ -556,7 +556,12 @@
       "documentation": {
         "paths": [
           "PLAN.md",
-          "AGENTS.md"
+          "AGENTS.md",
+          "README.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "NOTICE",
+          "CITATION.cff"
         ],
         "roots": [
           "plan"
@@ -1360,6 +1365,12 @@
       "id": "CHK-P0-053",
       "name": "repository-tree-contract-fixtures",
       "command": "python -m tools.gates.repository_tree_gate_test",
+      "phase": "P0"
+    },
+    {
+      "id": "CHK-P0-054",
+      "name": "test-scaffold-fixtures",
+      "command": "python -m tools.gates.test_scaffold_test",
       "phase": "P0"
     }
   ]
