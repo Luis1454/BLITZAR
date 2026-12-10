@@ -15,7 +15,7 @@ env:
 jobs:
   validate:
     name: Validate frozen plan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -90,7 +90,7 @@ jobs:
 
   sanitizers:
     name: Linux Clang sanitizers
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: validate
     env:
       ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
@@ -126,7 +126,7 @@ jobs:
 
   linux-debug:
     name: Linux debugger qualification
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: validate
     steps:
       - name: Check out repository
@@ -289,7 +289,7 @@ jobs:
 
   static-analysis:
     name: Clang static analysis
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: validate
     steps:
       - name: Check out repository
@@ -323,7 +323,7 @@ jobs:
 
   cpu-only:
     name: Linux CPU-only contract
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: validate
     steps:
       - name: Check out repository
@@ -361,7 +361,7 @@ jobs:
 
   package-consumer:
     name: Install-prefix package consumer
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: validate
     steps:
       - name: Check out repository
@@ -400,7 +400,7 @@ jobs:
 
   mpi-ranks:
     name: MPI two and four rank qualification
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: validate
     steps:
       - name: Check out repository
@@ -459,7 +459,7 @@ jobs:
 
   release-evidence:
     name: Reproducible scaling evidence
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: validate
     steps:
       - name: Check out repository
@@ -541,7 +541,7 @@ jobs:
 
   native-cuda:
     name: Native CUDA compile and optional device test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: validate
     steps:
       - name: Check out repository
@@ -613,7 +613,7 @@ jobs:
 
   hip:
     name: HIP compile and optional device test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: validate
     steps:
       - name: Check out repository
@@ -854,7 +854,7 @@ jobs:
   final-audit:
     name: Final repository qualification
     if: ${{ always() }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs:
       - validate
       - build

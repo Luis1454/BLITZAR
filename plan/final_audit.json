@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "1.0.71",
+  "plan_version": "1.0.72",
   "runner": "tools/audit/audit_final.py",
   "artifact_files": [
     "audit.json",
@@ -35,9 +35,33 @@
       "review_gate": "CHK-P0-001"
     },
     {
+      "path": "CITATION.cff",
+      "owner": "repository-governance",
+      "category": "citation-metadata",
+      "review_gate": "CHK-P0-006"
+    },
+    {
       "path": "CMakeLists.txt",
       "owner": "build-maintainers",
       "category": "build-entrypoint",
+      "review_gate": "CHK-P0-006"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "owner": "repository-governance",
+      "category": "contribution-guide",
+      "review_gate": "CHK-P0-006"
+    },
+    {
+      "path": "LICENSE",
+      "owner": "repository-governance",
+      "category": "license",
+      "review_gate": "CHK-P0-006"
+    },
+    {
+      "path": "NOTICE",
+      "owner": "repository-governance",
+      "category": "attribution-notice",
       "review_gate": "CHK-P0-006"
     },
     {
@@ -45,6 +69,12 @@
       "owner": "repository-governance",
       "category": "frozen-plan",
       "review_gate": "CHK-P0-001"
+    },
+    {
+      "path": "README.md",
+      "owner": "repository-governance",
+      "category": "project-overview",
+      "review_gate": "CHK-P0-006"
     }
   ],
   "ownership_areas": [
