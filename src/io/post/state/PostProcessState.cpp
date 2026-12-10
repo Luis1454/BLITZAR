@@ -233,7 +233,7 @@ blitzar_status ProcessSnapshots(const PostProcessInput& input, ConservationCsv& 
         DistributedSnapshotTarget distributed_target{shard, assembly};
 
         for (const std::uint64_t step : input.completed_steps) {
-            std::fill(seen.begin(), seen.end(), 0U);
+            std::fill(seen.begin(), seen.end(), std::uint8_t{0});
 
             blitzar_core::SnapshotHeader header{};
             SnapshotReadTarget single_target{state, header};
