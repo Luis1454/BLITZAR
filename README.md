@@ -209,6 +209,7 @@ repository" button reads [`CITATION.cff`](CITATION.cff), or you can use:
   title   = {{BLITZAR}: a deterministic particle-simulation library},
   url     = {https://github.com/Luis1454/BLITZAR},
   version = {1.0.0},
+  year    = {2026},
   license = {Apache-2.0}
 }
 ```
