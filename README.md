@@ -1,5 +1,7 @@
 # BLITZAR
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25065510.svg)](https://doi.org/10.5281/zenodo.25065510)
+
 *Created and maintained by Luis Fernandes. Licensed under Apache-2.0.*
 
 BLITZAR is a **deterministic particle-simulation library** for gravitational
@@ -201,7 +203,10 @@ register a new test with one command.
 ## Citing BLITZAR
 
 If BLITZAR contributes to published work, please cite it. GitHub's "Cite this
-repository" button reads [`CITATION.cff`](CITATION.cff), or you can use:
+repository" button reads [`CITATION.cff`](CITATION.cff), or you can use the
+entry below. Its DOI covers every version; Zenodo also lists one DOI per
+release, such as [`10.5281/zenodo.25065512`](https://doi.org/10.5281/zenodo.25065512)
+for 1.0.0.
 
 ```bibtex
 @software{fernandes_blitzar,
@@ -210,6 +215,7 @@ repository" button reads [`CITATION.cff`](CITATION.cff), or you can use:
   url     = {https://github.com/Luis1454/BLITZAR},
   version = {1.0.0},
   year    = {2026},
+  doi     = {10.5281/zenodo.25065510},
   license = {Apache-2.0}
 }
 ```

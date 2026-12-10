@@ -8,6 +8,14 @@ authors:
 repository-code: "https://github.com/Luis1454/BLITZAR"
 license: Apache-2.0
 version: 1.0.0
+doi: 10.5281/zenodo.25065510
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25065510
+    description: Concept DOI for all versions of BLITZAR.
+  - type: doi
+    value: 10.5281/zenodo.25065512
+    description: DOI of the archived 1.0.0 release.
 date-released: 2026-12-10
 abstract: >-
   BLITZAR is a deterministic, contract-tested particle-simulation library for
