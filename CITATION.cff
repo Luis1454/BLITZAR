@@ -8,11 +8,13 @@ authors:
 repository-code: "https://github.com/Luis1454/BLITZAR"
 license: Apache-2.0
 version: 1.0.0
+date-released: 2026-12-10
 abstract: >-
   BLITZAR is a deterministic, contract-tested particle-simulation library for
   gravitational N-body and SPH work. It provides Direct, Barnes-Hut, FMM, PM,
-  and TreePM solvers behind a stable C ABI, a C++20 RAII wrapper, and a CLI,
-  with optional OpenMP, HIP, MPI, and HDF5 backends.
+  and TreePM solvers behind a stable C ABI, a C++20 RAII wrapper, a CLI, and
+  NumPy-based Python bindings, with optional OpenMP, HIP, MPI, and HDF5
+  backends.
 keywords:
   - n-body
   - sph
