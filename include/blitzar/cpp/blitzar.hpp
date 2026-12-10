@@ -130,6 +130,13 @@ struct ParticleOutput final {
     }
 };
 
+#if defined(_MSC_VER)
+#pragma warning(push)
+// MSVC C4251: the exported classes keep private standard-library members that
+// clients never access directly, so they need no DLL interface of their own.
+#pragma warning(disable : 4251)
+#endif
+
 class BLITZAR_API Context final {
 public:
     Context() noexcept;
@@ -200,6 +207,10 @@ private:
     std::atomic<Status> status_;
     std::int64_t particle_count_;
 };
+
+#if defined(_MSC_VER)
+#pragma warning(pop)
+#endif
 
 } // namespace blitzar
 

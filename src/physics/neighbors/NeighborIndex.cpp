@@ -211,11 +211,12 @@ void NeighborIndex::FillNeighbors(std::span<const blitzar_core::Scalar> x,
                             continue;
                         }
 
-                        const blitzar_core::Scalar dx = x[target] - x[source];
-                        const blitzar_core::Scalar dy = y[target] - y[source];
-                        const blitzar_core::Scalar dz = z[target] - z[source];
+                        const blitzar_core::Scalar delta_x = x[target] - x[source];
+                        const blitzar_core::Scalar delta_y = y[target] - y[source];
+                        const blitzar_core::Scalar delta_z = z[target] - z[source];
 
-                        if (dx * dx + dy * dy + dz * dz <= radius_squared) {
+                        if (delta_x * delta_x + delta_y * delta_y + delta_z * delta_z <=
+                            radius_squared) {
                             neighbors_[cursor] = source;
 
                             ++cursor;

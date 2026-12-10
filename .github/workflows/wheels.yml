@@ -92,7 +92,7 @@ jobs:
           CIBW_SKIP: "*-musllinux_*"
           CIBW_ARCHS: native
           # Apple Clang ships no OpenMP runtime: macOS wheels run serially.
-          CIBW_ENVIRONMENT_MACOS: MACOSX_DEPLOYMENT_TARGET=11.0 SKBUILD_CMAKE_DEFINE=BLITZAR_ENABLE_OPENMP=OFF
+          CIBW_ENVIRONMENT_MACOS: MACOSX_DEPLOYMENT_TARGET=11.0 SKBUILD_CMAKE_DEFINE="BLITZAR_ENABLE_OPENMP=OFF"
           # The library is loaded with ctypes, not as an extension module, so
           # delvewheel must analyze it explicitly to bundle the OpenMP runtime.
           CIBW_REPAIR_WHEEL_COMMAND_WINDOWS: delvewheel repair --analyze-existing -w {dest_dir} -v {wheel}
