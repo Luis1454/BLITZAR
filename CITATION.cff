@@ -7,7 +7,7 @@ authors:
     given-names: Luis
 repository-code: "https://github.com/Luis1454/BLITZAR"
 license: Apache-2.0
-version: 1.0.0
+version: 1.0.1
 doi: 10.5281/zenodo.25065510
 identifiers:
   - type: doi

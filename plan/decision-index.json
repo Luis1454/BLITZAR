@@ -370,6 +370,10 @@
     {
       "path": "plan/decisions/089-python-bindings.md",
       "lifecycle": "active"
+    },
+    {
+      "path": "plan/decisions/090-release-1.0.1-and-pypi.md",
+      "lifecycle": "active"
     }
   ]
 }
