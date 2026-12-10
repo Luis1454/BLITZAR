@@ -79,7 +79,11 @@ function(blitzar_enable_warnings target)
 endfunction()
 
 include(cmake/library.cmake)
-include(cmake/package.cmake)
+if(SKBUILD)
+    include(cmake/python.cmake)
+else()
+    include(cmake/package.cmake)
+endif()
 include(cmake/targets.cmake)
 
 if(BLITZAR_BUILD_TESTS)

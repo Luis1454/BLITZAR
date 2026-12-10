@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "1.0.72",
+  "plan_version": "1.0.73",
   "phase": "P6",
   "issue": "#685",
   "public_api": {
