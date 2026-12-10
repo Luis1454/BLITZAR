@@ -1,6 +1,7 @@
 #ifndef BLITZAR_CORE_CORE_EXECUTION_HPP
 #define BLITZAR_CORE_CORE_EXECUTION_HPP
 
+#include <cstddef>
 #include <cstdint>
 #include <string_view>
 
@@ -83,6 +84,23 @@ struct ExecutionSettings final {
         return mode == ExecutionMode::Fast;
     }
 };
+
+// Below these sizes an OpenMP fork/join costs more than the loop body, and on
+// a loaded machine idle worker threads spin against unrelated work. Loops run
+// serially there; per-index work is independent, so results do not depend on
+// the thread count.
+inline constexpr std::size_t ParallelElementThreshold = 32768;
+inline constexpr std::size_t ParallelTargetThreshold = 64;
+
+[[nodiscard]] constexpr bool ParallelizeElements(std::size_t element_count) noexcept
+{
+    return element_count >= ParallelElementThreshold;
+}
+
+[[nodiscard]] constexpr bool ParallelizeTargets(std::size_t target_count) noexcept
+{
+    return target_count >= ParallelTargetThreshold;
+}
 
 [[nodiscard]] inline std::string_view ExecutionModeName(ExecutionMode mode) noexcept
 {

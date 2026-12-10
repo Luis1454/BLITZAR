@@ -1,3 +1,4 @@
+#include "core/CoreExecution.hpp"
 #include "solvers/bh/BhSolver.hpp"
 
 #include <atomic>
@@ -243,8 +244,10 @@ blitzar_status BhSolver::ComputeTargets(const TreeComputeRequest& request) noexc
 {
     std::atomic<blitzar_status> computation_status{BLITZAR_STATUS_OK};
 
+    [[maybe_unused]] const bool parallel = blitzar_core::ParallelizeTargets(request.targets.count);
+
 #if defined(_OPENMP)
-#pragma omp parallel for schedule(static)
+#pragma omp parallel for schedule(static) if (parallel)
 #endif
 
     for (std::int64_t target_index = 0;
