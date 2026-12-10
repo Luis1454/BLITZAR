@@ -525,7 +525,8 @@
       },
       "tools": {
         "roots": [
-          "tools"
+          "tools",
+          "python"
         ],
         "suffixes": [
           ".py"
@@ -540,7 +541,8 @@
           "CMakeLists.txt",
           ".clang-format",
           ".gitattributes",
-          ".gitignore"
+          ".gitignore",
+          "pyproject.toml"
         ],
         "roots": [
           "cmake",
@@ -584,7 +586,8 @@
         "cmake/targets.cmake",
         "cmake/test_registration.cmake",
         "cmake/test_targets.cmake",
-        "cmake/tests.cmake"
+        "cmake/tests.cmake",
+        "cmake/python.cmake"
       ],
       "source_roots": [
         "src",

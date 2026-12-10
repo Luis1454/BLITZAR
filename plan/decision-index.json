@@ -366,6 +366,10 @@
     {
       "path": "plan/decisions/088-contributor-onboarding.md",
       "lifecycle": "active"
+    },
+    {
+      "path": "plan/decisions/089-python-bindings.md",
+      "lifecycle": "active"
     }
   ]
 }

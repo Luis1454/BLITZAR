@@ -851,6 +851,59 @@ jobs:
         if: steps.probe.outputs.compile == 'true'
         run: ctest --test-dir "$env:BLITZAR_CI_BUILD_ROOT/windows-accelerators/$env:BLITZAR_ACCELERATOR_PLATFORM" -C Release -R '^TST-P4-001$' --output-on-failure
 
+  python-bindings:
+    name: Python bindings
+    runs-on: ubuntu-24.04
+    needs: validate
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: python -m pip install numpy
+
+      - name: Configure shared library
+        shell: bash
+        run: |
+          cmake -S . -B "$BLITZAR_CI_BUILD_ROOT/python-shared" -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBLITZAR_BUILD_SHARED=ON \
+            -DBLITZAR_BUILD_TESTS=OFF \
+            -DBLITZAR_BUILD_CLI=OFF \
+            -DBLITZAR_BUILD_EXAMPLES=OFF \
+            -DBLITZAR_MPI_MODE=OFF \
+            -DBLITZAR_HIP_MODE=OFF \
+            -DBLITZAR_HDF5_MODE=OFF
+
+      - name: Build shared library
+        run: cmake --build "$BLITZAR_CI_BUILD_ROOT/python-shared" --parallel
+
+      - name: Test bindings against the build tree
+        shell: bash
+        env:
+          BLITZAR_REQUIRE_LIBRARY: "1"
+          PYTHONPATH: python
+        run: |
+          BLITZAR_LIBRARY="$BLITZAR_CI_BUILD_ROOT/python-shared/libblitzar.so" \
+            python -m unittest discover -s python/tests -p '*_test.py' -v
+
+      - name: Build and install the wheel
+        shell: bash
+        run: |
+          python -m pip wheel . --no-deps --wheel-dir "$RUNNER_TEMP/wheels"
+          python -m pip install "$RUNNER_TEMP"/wheels/blitzar-*.whl
+
+      - name: Test the installed wheel
+        shell: bash
+        env:
+          BLITZAR_REQUIRE_LIBRARY: "1"
+        run: python -m unittest discover -s python/tests -p '*_test.py' -v
+
   final-audit:
     name: Final repository qualification
     if: ${{ always() }}
@@ -871,6 +924,7 @@ jobs:
       - native-cuda
       - hip
       - windows-accelerators
+      - python-bindings
     steps:
       - name: Check out repository history
         uses: actions/checkout@v4
@@ -904,6 +958,7 @@ jobs:
           BLITZAR_LANE_HIP: ${{ needs['hip'].result }}
           BLITZAR_LANE_WINDOWS_NATIVE_CUDA: ${{ needs['windows-accelerators'].result }}
           BLITZAR_LANE_WINDOWS_HIP: ${{ needs['windows-accelerators'].result }}
+          BLITZAR_LANE_PYTHON_BINDINGS: ${{ needs['python-bindings'].result }}
         run: |
           python -m tools.audit.audit_final \
             --root . \
