@@ -120,10 +120,14 @@ int CheckFieldAndCapacity(
     }
 
     std::array<double, Count + 1> extra_x{0.0, 1.0, 2.0, 3.0, 4.0};
-    const blitzar_core::ParticleStateView oversized_state{Count + 1, extra_x,
-        std::array<double, Count + 1>{}, std::array<double, Count + 1>{},
-        std::array<double, Count + 1>{}, std::array<double, Count + 1>{},
-        std::array<double, Count + 1>{}, std::array<double, Count + 1>{1.0, 1.0, 1.0, 1.0, 1.0}};
+    std::array<double, Count + 1> extra_y{};
+    std::array<double, Count + 1> extra_z{};
+    std::array<double, Count + 1> extra_vx{};
+    std::array<double, Count + 1> extra_vy{};
+    std::array<double, Count + 1> extra_vz{};
+    std::array<double, Count + 1> extra_mass{1.0, 1.0, 1.0, 1.0, 1.0};
+    const blitzar_core::ParticleStateView oversized_state{
+        Count + 1, extra_x, extra_y, extra_z, extra_vx, extra_vy, extra_vz, extra_mass};
 
     BLITZAR_CHECK(resource.Prepare(oversized_state) == BLITZAR_STATUS_INVALID_ARGUMENT);
     BLITZAR_CHECK(resource.IsCurrent(view));

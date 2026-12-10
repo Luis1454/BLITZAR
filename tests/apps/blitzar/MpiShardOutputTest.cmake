@@ -69,6 +69,7 @@ set(MPI_COMMAND
     "OMPI_ALLOW_RUN_AS_ROOT=1"
     "OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1"
     "OMPI_MCA_rmaps_base_oversubscribe=1"
+    "PRTE_MCA_rmaps_default_mapping_policy=:oversubscribe"
     "${MPIEXEC_EXECUTABLE}" "${MPIEXEC_NUMPROC_FLAG}" "2"
 )
 list(APPEND MPI_COMMAND ${MPIEXEC_PREFLAGS} "${BLITZAR_CLI}" --format json --config "${CONFIG}")
@@ -162,6 +163,7 @@ set(RESTART_COMMAND
     "OMPI_ALLOW_RUN_AS_ROOT=1"
     "OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1"
     "OMPI_MCA_rmaps_base_oversubscribe=1"
+    "PRTE_MCA_rmaps_default_mapping_policy=:oversubscribe"
     "${MPIEXEC_EXECUTABLE}" "${MPIEXEC_NUMPROC_FLAG}" "2"
 )
 list(APPEND RESTART_COMMAND ${MPIEXEC_PREFLAGS} "${BLITZAR_CLI}" --format json --config "${RESTART_FILE}")

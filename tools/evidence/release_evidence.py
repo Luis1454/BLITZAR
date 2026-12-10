@@ -97,6 +97,7 @@ def selected_environment(environment: dict[str, str]) -> dict[str, str]:
         "OMPI_ALLOW_RUN_AS_ROOT",
         "OMPI_ALLOW_RUN_AS_ROOT_CONFIRM",
         "OMPI_MCA_rmaps_base_oversubscribe",
+        "PRTE_MCA_rmaps_default_mapping_policy",
         "CUDA_VISIBLE_DEVICES",
         "ROCR_VISIBLE_DEVICES",
     }
@@ -279,6 +280,8 @@ def run_workload(context: RunContext, workload: dict[str, Any]) -> dict[str, Any
         environment.setdefault("OMPI_ALLOW_RUN_AS_ROOT", "1")
         environment.setdefault("OMPI_ALLOW_RUN_AS_ROOT_CONFIRM", "1")
         environment.setdefault("OMPI_MCA_rmaps_base_oversubscribe", "1")
+        # Open MPI 5 maps ranks through PRRTE, which ignores the ORTE-era variable above.
+        environment.setdefault("PRTE_MCA_rmaps_default_mapping_policy", ":oversubscribe")
 
     process = run_process(command, context.root, environment, context.timeout)
     combined = f"{process['stdout']}\n{process['stderr']}"
